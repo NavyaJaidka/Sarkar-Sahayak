@@ -1,4 +1,4 @@
-// Sarkar Sahayak — frontend logic
+﻿// Sarkar Sahayak â€” frontend logic
 // Two flows:
 //   1. Voice tab   -> /api/voice-query  (Saaras v3 STT -> Sarvam-105B -> Bulbul v3 TTS
 //                      -> Transliteration)
@@ -20,110 +20,110 @@ let selectedDocFile = null;
 // ---------------------------------------------------------------------------
 const LABELS = {
   "hi-IN": {
-    tabVoice: "आवाज़ से पूछें",
-    tabDoc: "दस्तावेज़ स्कैन करें",
-    idlePrompt: "अपना सवाल बोलें या नीचे से चुनें",
-    listening: "सुन रहा हूँ...",
-    listeningSub: "बोलना बंद करने के लिए नीचे दबाएं",
-    stop: "रोकें",
-    yourQuestion: "🎙️ आपका सवाल",
-    answer: "🤖 Sarkar Sahayak का जवाब",
-    listenAudio: "आवाज़ में सुनें · Bulbul v3",
-    newQuestion: "नया सवाल पूछें",
-    whereToGo: "कहाँ जाएं",
-    feeTimeline: "फीस / समय",
-    documents: "दस्तावेज़ सूची",
-    error: "कुछ गड़बड़ हो गई। कृपया दोबारा कोशिश करें।",
-    micError: "माइक्रोफ़ोन की अनुमति नहीं मिली। कृपया अनुमति दें और दोबारा कोशिश करें।",
-    retry: "फिर से कोशिश करें",
-    sttStep: "आवाज़ को टेक्स्ट में बदल रहे हैं (Saaras v3)...",
-    llmStep: "Sarvam-105B जवाब तैयार कर रहा है...",
-    ttsStep: "आवाज़ बना रहे हैं (Bulbul v3)...",
-    translitStep: "रोमन लिपि बना रहे हैं (Transliteration)...",
+    tabVoice: "à¤†à¤µà¤¾à¤œà¤¼ à¤¸à¥‡ à¤ªà¥‚à¤›à¥‡à¤‚",
+    tabDoc: "à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼ à¤¸à¥à¤•à¥ˆà¤¨ à¤•à¤°à¥‡à¤‚",
+    idlePrompt: "à¤…à¤ªà¤¨à¤¾ à¤¸à¤µà¤¾à¤² à¤¬à¥‹à¤²à¥‡à¤‚ à¤¯à¤¾ à¤¨à¥€à¤šà¥‡ à¤¸à¥‡ à¤šà¥à¤¨à¥‡à¤‚",
+    listening: "à¤¸à¥à¤¨ à¤°à¤¹à¤¾ à¤¹à¥‚à¤...",
+    listeningSub: "à¤¬à¥‹à¤²à¤¨à¤¾ à¤¬à¤‚à¤¦ à¤•à¤°à¤¨à¥‡ à¤•à¥‡ à¤²à¤¿à¤ à¤¨à¥€à¤šà¥‡ à¤¦à¤¬à¤¾à¤à¤‚",
+    stop: "à¤°à¥‹à¤•à¥‡à¤‚",
+    yourQuestion: "à¤†à¤ªà¤•à¤¾ à¤¸à¤µà¤¾à¤²",
+    answer: "Sarkar Sahayak à¤•à¤¾ à¤œà¤µà¤¾à¤¬",
+    listenAudio: "à¤†à¤µà¤¾à¤œà¤¼ à¤®à¥‡à¤‚ à¤¸à¥à¤¨à¥‡à¤‚ Â· Bulbul v3",
+    newQuestion: "à¤¨à¤¯à¤¾ à¤¸à¤µà¤¾à¤² à¤ªà¥‚à¤›à¥‡à¤‚",
+    whereToGo: "à¤•à¤¹à¤¾à¤ à¤œà¤¾à¤à¤‚",
+    feeTimeline: "à¤«à¥€à¤¸ / à¤¸à¤®à¤¯",
+    documents: "à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼ à¤¸à¥‚à¤šà¥€",
+    error: "à¤•à¥à¤› à¤—à¤¡à¤¼à¤¬à¤¡à¤¼ à¤¹à¥‹ à¤—à¤ˆà¥¤ à¤•à¥ƒà¤ªà¤¯à¤¾ à¤¦à¥‹à¤¬à¤¾à¤°à¤¾ à¤•à¥‹à¤¶à¤¿à¤¶ à¤•à¤°à¥‡à¤‚à¥¤",
+    micError: "à¤®à¤¾à¤‡à¤•à¥à¤°à¥‹à¤«à¤¼à¥‹à¤¨ à¤•à¥€ à¤…à¤¨à¥à¤®à¤¤à¤¿ à¤¨à¤¹à¥€à¤‚ à¤®à¤¿à¤²à¥€à¥¤ à¤•à¥ƒà¤ªà¤¯à¤¾ à¤…à¤¨à¥à¤®à¤¤à¤¿ à¤¦à¥‡à¤‚ à¤”à¤° à¤¦à¥‹à¤¬à¤¾à¤°à¤¾ à¤•à¥‹à¤¶à¤¿à¤¶ à¤•à¤°à¥‡à¤‚à¥¤",
+    retry: "à¤«à¤¿à¤° à¤¸à¥‡ à¤•à¥‹à¤¶à¤¿à¤¶ à¤•à¤°à¥‡à¤‚",
+    sttStep: "à¤†à¤µà¤¾à¤œà¤¼ à¤•à¥‹ à¤Ÿà¥‡à¤•à¥à¤¸à¥à¤Ÿ à¤®à¥‡à¤‚ à¤¬à¤¦à¤² à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚ (Saaras v3)...",
+    llmStep: "Sarvam-105B à¤œà¤µà¤¾à¤¬ à¤¤à¥ˆà¤¯à¤¾à¤° à¤•à¤° à¤°à¤¹à¤¾ à¤¹à¥ˆ...",
+    ttsStep: "à¤†à¤µà¤¾à¤œà¤¼ à¤¬à¤¨à¤¾ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚ (Bulbul v3)...",
+    translitStep: "à¤°à¥‹à¤®à¤¨ à¤²à¤¿à¤ªà¤¿ à¤¬à¤¨à¤¾ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚ (Transliteration)...",
     // Document tab
-    docIdlePrompt: "किसी दस्तावेज़ की फोटो लें या अपलोड करें",
-    docDropTitle: "यहां क्लिक करें",
-    docDropSub: "आधार कार्ड, राशन कार्ड, या कोई भी सरकारी दस्तावेज़",
-    docCamera: "कैमरा",
-    docUpload: "गैलरी से चुनें",
-    docOcrStep: "दस्तावेज़ पढ़ रहे हैं (Sarvam Vision OCR)...",
-    docLidStep: "भाषा पहचान रहे हैं (Language ID)...",
-    docLlmStep: "Sarvam-105B समझा रहा है...",
-    docAnswerLabel: "📄 यह दस्तावेज़ क्या है",
-    docDetailsTitle: "मुख्य जानकारी",
-    docStepsTitle: "आगे क्या करें",
-    docNewScan: "नया दस्तावेज़ स्कैन करें",
-    docError: "दस्तावेज़ पढ़ने में समस्या हुई। कृपया साफ़ फोटो लेकर दोबारा कोशिश करें।",
+    docIdlePrompt: "à¤•à¤¿à¤¸à¥€ à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼ à¤•à¥€ à¤«à¥‹à¤Ÿà¥‹ à¤²à¥‡à¤‚ à¤¯à¤¾ à¤…à¤ªà¤²à¥‹à¤¡ à¤•à¤°à¥‡à¤‚",
+    docDropTitle: "à¤¯à¤¹à¤¾à¤‚ à¤•à¥à¤²à¤¿à¤• à¤•à¤°à¥‡à¤‚",
+    docDropSub: "à¤†à¤§à¤¾à¤° à¤•à¤¾à¤°à¥à¤¡, à¤°à¤¾à¤¶à¤¨ à¤•à¤¾à¤°à¥à¤¡, à¤¯à¤¾ à¤•à¥‹à¤ˆ à¤­à¥€ à¤¸à¤°à¤•à¤¾à¤°à¥€ à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼",
+    docCamera: "à¤•à¥ˆà¤®à¤°à¤¾",
+    docUpload: "à¤—à¥ˆà¤²à¤°à¥€ à¤¸à¥‡ à¤šà¥à¤¨à¥‡à¤‚",
+    docOcrStep: "à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼ à¤ªà¤¢à¤¼ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚ (Sarvam Vision OCR)...",
+    docLidStep: "à¤­à¤¾à¤·à¤¾ à¤ªà¤¹à¤šà¤¾à¤¨ à¤°à¤¹à¥‡ à¤¹à¥ˆà¤‚ (Language ID)...",
+    docLlmStep: "Sarvam-105B à¤¸à¤®à¤à¤¾ à¤°à¤¹à¤¾ à¤¹à¥ˆ...",
+    docAnswerLabel: "à¤¯à¤¹ à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼ à¤•à¥à¤¯à¤¾ à¤¹à¥ˆ",
+    docDetailsTitle: "à¤®à¥à¤–à¥à¤¯ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€",
+    docStepsTitle: "à¤†à¤—à¥‡ à¤•à¥à¤¯à¤¾ à¤•à¤°à¥‡à¤‚",
+    docNewScan: "à¤¨à¤¯à¤¾ à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼ à¤¸à¥à¤•à¥ˆà¤¨ à¤•à¤°à¥‡à¤‚",
+    docError: "à¤¦à¤¸à¥à¤¤à¤¾à¤µà¥‡à¤œà¤¼ à¤ªà¤¢à¤¼à¤¨à¥‡ à¤®à¥‡à¤‚ à¤¸à¤®à¤¸à¥à¤¯à¤¾ à¤¹à¥à¤ˆà¥¤ à¤•à¥ƒà¤ªà¤¯à¤¾ à¤¸à¤¾à¤«à¤¼ à¤«à¥‹à¤Ÿà¥‹ à¤²à¥‡à¤•à¤° à¤¦à¥‹à¤¬à¤¾à¤°à¤¾ à¤•à¥‹à¤¶à¤¿à¤¶ à¤•à¤°à¥‡à¤‚à¥¤",
   },
   "mr-IN": {
-    tabVoice: "आवाजाने विचारा",
-    tabDoc: "कागदपत्र स्कॅन करा",
-    idlePrompt: "तुमचा प्रश्न बोला किंवा खालीलपैकी निवडा",
-    listening: "ऐकत आहे...",
-    listeningSub: "बोलणे थांबवण्यासाठी खाली दाबा",
-    stop: "थांबवा",
-    yourQuestion: "🎙️ तुमचा प्रश्न",
-    answer: "🤖 Sarkar Sahayak चे उत्तर",
-    listenAudio: "आवाजात ऐका · Bulbul v3",
-    newQuestion: "नवीन प्रश्न विचारा",
-    whereToGo: "कुठे जायचे",
-    feeTimeline: "फी / वेळ",
-    documents: "कागदपत्रांची यादी",
-    error: "काहीतरी चुकले. कृपया पुन्हा प्रयत्न करा.",
-    micError: "मायक्रोफोनची परवानगी मिळाली नाही. कृपया परवानगी द्या आणि पुन्हा प्रयत्न करा.",
-    retry: "पुन्हा प्रयत्न करा",
-    sttStep: "आवाजाचे मजकुरात रूपांतर करत आहोत (Saaras v3)...",
-    llmStep: "Sarvam-105B उत्तर तयार करत आहे...",
-    ttsStep: "आवाज तयार करत आहोत (Bulbul v3)...",
-    translitStep: "रोमन लिपी तयार करत आहोत...",
-    docIdlePrompt: "एखाद्या कागदपत्राचा फोटो काढा किंवा अपलोड करा",
-    docDropTitle: "इथे क्लिक करा",
-    docDropSub: "आधार कार्ड, रेशन कार्ड, किंवा कोणतेही सरकारी कागदपत्र",
-    docCamera: "कॅमेरा",
-    docUpload: "गॅलरीतून निवडा",
-    docOcrStep: "कागदपत्र वाचत आहोत (Sarvam Vision OCR)...",
-    docLidStep: "भाषा ओळखत आहोत (Language ID)...",
-    docLlmStep: "Sarvam-105B समजावून सांगत आहे...",
-    docAnswerLabel: "📄 हे कागदपत्र काय आहे",
-    docDetailsTitle: "मुख्य माहिती",
-    docStepsTitle: "पुढे काय करावे",
-    docNewScan: "नवीन कागदपत्र स्कॅन करा",
-    docError: "कागदपत्र वाचताना समस्या आली. कृपया स्पष्ट फोटो घेऊन पुन्हा प्रयत्न करा.",
+    tabVoice: "à¤†à¤µà¤¾à¤œà¤¾à¤¨à¥‡ à¤µà¤¿à¤šà¤¾à¤°à¤¾",
+    tabDoc: "à¤•à¤¾à¤—à¤¦à¤ªà¤¤à¥à¤° à¤¸à¥à¤•à¥…à¤¨ à¤•à¤°à¤¾",
+    idlePrompt: "à¤¤à¥à¤®à¤šà¤¾ à¤ªà¥à¤°à¤¶à¥à¤¨ à¤¬à¥‹à¤²à¤¾ à¤•à¤¿à¤‚à¤µà¤¾ à¤–à¤¾à¤²à¥€à¤²à¤ªà¥ˆà¤•à¥€ à¤¨à¤¿à¤µà¤¡à¤¾",
+    listening: "à¤à¤•à¤¤ à¤†à¤¹à¥‡...",
+    listeningSub: "à¤¬à¥‹à¤²à¤£à¥‡ à¤¥à¤¾à¤‚à¤¬à¤µà¤£à¥à¤¯à¤¾à¤¸à¤¾à¤ à¥€ à¤–à¤¾à¤²à¥€ à¤¦à¤¾à¤¬à¤¾",
+    stop: "à¤¥à¤¾à¤‚à¤¬à¤µà¤¾",
+    yourQuestion: "à¤¤à¥à¤®à¤šà¤¾ à¤ªà¥à¤°à¤¶à¥à¤¨",
+    answer: "Sarkar Sahayak à¤šà¥‡ à¤‰à¤¤à¥à¤¤à¤°",
+    listenAudio: "à¤†à¤µà¤¾à¤œà¤¾à¤¤ à¤à¤•à¤¾ Â· Bulbul v3",
+    newQuestion: "à¤¨à¤µà¥€à¤¨ à¤ªà¥à¤°à¤¶à¥à¤¨ à¤µà¤¿à¤šà¤¾à¤°à¤¾",
+    whereToGo: "à¤•à¥à¤ à¥‡ à¤œà¤¾à¤¯à¤šà¥‡",
+    feeTimeline: "à¤«à¥€ / à¤µà¥‡à¤³",
+    documents: "à¤•à¤¾à¤—à¤¦à¤ªà¤¤à¥à¤°à¤¾à¤‚à¤šà¥€ à¤¯à¤¾à¤¦à¥€",
+    error: "à¤•à¤¾à¤¹à¥€à¤¤à¤°à¥€ à¤šà¥à¤•à¤²à¥‡. à¤•à¥ƒà¤ªà¤¯à¤¾ à¤ªà¥à¤¨à¥à¤¹à¤¾ à¤ªà¥à¤°à¤¯à¤¤à¥à¤¨ à¤•à¤°à¤¾.",
+    micError: "à¤®à¤¾à¤¯à¤•à¥à¤°à¥‹à¤«à¥‹à¤¨à¤šà¥€ à¤ªà¤°à¤µà¤¾à¤¨à¤—à¥€ à¤®à¤¿à¤³à¤¾à¤²à¥€ à¤¨à¤¾à¤¹à¥€. à¤•à¥ƒà¤ªà¤¯à¤¾ à¤ªà¤°à¤µà¤¾à¤¨à¤—à¥€ à¤¦à¥à¤¯à¤¾ à¤†à¤£à¤¿ à¤ªà¥à¤¨à¥à¤¹à¤¾ à¤ªà¥à¤°à¤¯à¤¤à¥à¤¨ à¤•à¤°à¤¾.",
+    retry: "à¤ªà¥à¤¨à¥à¤¹à¤¾ à¤ªà¥à¤°à¤¯à¤¤à¥à¤¨ à¤•à¤°à¤¾",
+    sttStep: "à¤†à¤µà¤¾à¤œà¤¾à¤šà¥‡ à¤®à¤œà¤•à¥à¤°à¤¾à¤¤ à¤°à¥‚à¤ªà¤¾à¤‚à¤¤à¤° à¤•à¤°à¤¤ à¤†à¤¹à¥‹à¤¤ (Saaras v3)...",
+    llmStep: "Sarvam-105B à¤‰à¤¤à¥à¤¤à¤° à¤¤à¤¯à¤¾à¤° à¤•à¤°à¤¤ à¤†à¤¹à¥‡...",
+    ttsStep: "à¤†à¤µà¤¾à¤œ à¤¤à¤¯à¤¾à¤° à¤•à¤°à¤¤ à¤†à¤¹à¥‹à¤¤ (Bulbul v3)...",
+    translitStep: "à¤°à¥‹à¤®à¤¨ à¤²à¤¿à¤ªà¥€ à¤¤à¤¯à¤¾à¤° à¤•à¤°à¤¤ à¤†à¤¹à¥‹à¤¤...",
+    docIdlePrompt: "à¤à¤–à¤¾à¤¦à¥à¤¯à¤¾ à¤•à¤¾à¤—à¤¦à¤ªà¤¤à¥à¤°à¤¾à¤šà¤¾ à¤«à¥‹à¤Ÿà¥‹ à¤•à¤¾à¤¢à¤¾ à¤•à¤¿à¤‚à¤µà¤¾ à¤…à¤ªà¤²à¥‹à¤¡ à¤•à¤°à¤¾",
+    docDropTitle: "à¤‡à¤¥à¥‡ à¤•à¥à¤²à¤¿à¤• à¤•à¤°à¤¾",
+    docDropSub: "à¤†à¤§à¤¾à¤° à¤•à¤¾à¤°à¥à¤¡, à¤°à¥‡à¤¶à¤¨ à¤•à¤¾à¤°à¥à¤¡, à¤•à¤¿à¤‚à¤µà¤¾ à¤•à¥‹à¤£à¤¤à¥‡à¤¹à¥€ à¤¸à¤°à¤•à¤¾à¤°à¥€ à¤•à¤¾à¤—à¤¦à¤ªà¤¤à¥à¤°",
+    docCamera: "à¤•à¥…à¤®à¥‡à¤°à¤¾",
+    docUpload: "à¤—à¥…à¤²à¤°à¥€à¤¤à¥‚à¤¨ à¤¨à¤¿à¤µà¤¡à¤¾",
+    docOcrStep: "à¤•à¤¾à¤—à¤¦à¤ªà¤¤à¥à¤° à¤µà¤¾à¤šà¤¤ à¤†à¤¹à¥‹à¤¤ (Sarvam Vision OCR)...",
+    docLidStep: "à¤­à¤¾à¤·à¤¾ à¤“à¤³à¤–à¤¤ à¤†à¤¹à¥‹à¤¤ (Language ID)...",
+    docLlmStep: "Sarvam-105B à¤¸à¤®à¤œà¤¾à¤µà¥‚à¤¨ à¤¸à¤¾à¤‚à¤—à¤¤ à¤†à¤¹à¥‡...",
+    docAnswerLabel: "à¤¹à¥‡ à¤•à¤¾à¤—à¤¦à¤ªà¤¤à¥à¤° à¤•à¤¾à¤¯ à¤†à¤¹à¥‡",
+    docDetailsTitle: "à¤®à¥à¤–à¥à¤¯ à¤®à¤¾à¤¹à¤¿à¤¤à¥€",
+    docStepsTitle: "à¤ªà¥à¤¢à¥‡ à¤•à¤¾à¤¯ à¤•à¤°à¤¾à¤µà¥‡",
+    docNewScan: "à¤¨à¤µà¥€à¤¨ à¤•à¤¾à¤—à¤¦à¤ªà¤¤à¥à¤° à¤¸à¥à¤•à¥…à¤¨ à¤•à¤°à¤¾",
+    docError: "à¤•à¤¾à¤—à¤¦à¤ªà¤¤à¥à¤° à¤µà¤¾à¤šà¤¤à¤¾à¤¨à¤¾ à¤¸à¤®à¤¸à¥à¤¯à¤¾ à¤†à¤²à¥€. à¤•à¥ƒà¤ªà¤¯à¤¾ à¤¸à¥à¤ªà¤·à¥à¤Ÿ à¤«à¥‹à¤Ÿà¥‹ à¤˜à¥‡à¤Šà¤¨ à¤ªà¥à¤¨à¥à¤¹à¤¾ à¤ªà¥à¤°à¤¯à¤¤à¥à¤¨ à¤•à¤°à¤¾.",
   },
   "ta-IN": {
-    tabVoice: "குரல் மூலம் கேளுங்கள்",
-    tabDoc: "ஆவணத்தை ஸ்கேன் செய்யுங்கள்",
-    idlePrompt: "உங்கள் கேள்வியைப் பேசுங்கள் அல்லது கீழே தேர்ந்தெடுக்கவும்",
-    listening: "கேட்கிறேன்...",
-    listeningSub: "பேசுவதை நிறுத்த கீழே அழுத்தவும்",
-    stop: "நிறுத்து",
-    yourQuestion: "🎙️ உங்கள் கேள்வி",
-    answer: "🤖 Sarkar Sahayak பதில்",
-    listenAudio: "குரலில் கேளுங்கள் · Bulbul v3",
-    newQuestion: "புதிய கேள்வி கேளுங்கள்",
-    whereToGo: "எங்கு செல்ல வேண்டும்",
-    feeTimeline: "கட்டணம் / காலம்",
-    documents: "ஆவணங்கள் பட்டியல்",
-    error: "ஏதோ தவறு நடந்தது. மீண்டும் முயற்சிக்கவும்.",
-    micError: "மைக்ரோஃபோன் அனுமதி கிடைக்கவில்லை. அனுமதி அளித்து மீண்டும் முயற்சிக்கவும்.",
-    retry: "மீண்டும் முயற்சி செய்",
-    sttStep: "குரலை உரையாக மாற்றுகிறோம் (Saaras v3)...",
-    llmStep: "Sarvam-105B பதிலைத் தயாரிக்கிறது...",
-    ttsStep: "குரலை உருவாக்குகிறோம் (Bulbul v3)...",
-    translitStep: "ரோமன் எழுத்துருவை உருவாக்குகிறோம்...",
-    docIdlePrompt: "ஆவணத்தின் புகைப்படத்தை எடுக்கவும் அல்லது பதிவேற்றவும்",
-    docDropTitle: "இங்கே கிளிக் செய்யவும்",
-    docDropSub: "ஆதார் கார்டு, ரேஷன் கார்டு, அல்லது எந்த அரசு ஆவணமும்",
-    docCamera: "கேமரா",
-    docUpload: "கேலரியில் இருந்து தேர்ந்தெடு",
-    docOcrStep: "ஆவணத்தைப் படிக்கிறோம் (Sarvam Vision OCR)...",
-    docLidStep: "மொழியைக் கண்டறிகிறோம் (Language ID)...",
-    docLlmStep: "Sarvam-105B விளக்குகிறது...",
-    docAnswerLabel: "📄 இது என்ன ஆவணம்",
-    docDetailsTitle: "முக்கிய தகவல்",
-    docStepsTitle: "அடுத்து என்ன செய்வது",
-    docNewScan: "புதிய ஆவணத்தை ஸ்கேன் செய்யவும்",
-    docError: "ஆவணத்தைப் படிப்பதில் சிக்கல். தெளிவான புகைப்படம் எடுத்து மீண்டும் முயற்சிக்கவும்.",
+    tabVoice: "à®•à¯à®°à®²à¯ à®®à¯‚à®²à®®à¯ à®•à¯‡à®³à¯à®™à¯à®•à®³à¯",
+    tabDoc: "à®†à®µà®£à®¤à¯à®¤à¯ˆ à®¸à¯à®•à¯‡à®©à¯ à®šà¯†à®¯à¯à®¯à¯à®™à¯à®•à®³à¯",
+    idlePrompt: "à®‰à®™à¯à®•à®³à¯ à®•à¯‡à®³à¯à®µà®¿à®¯à¯ˆà®ªà¯ à®ªà¯‡à®šà¯à®™à¯à®•à®³à¯ à®…à®²à¯à®²à®¤à¯ à®•à¯€à®´à¯‡ à®¤à¯‡à®°à¯à®¨à¯à®¤à¯†à®Ÿà¯à®•à¯à®•à®µà¯à®®à¯",
+    listening: "à®•à¯‡à®Ÿà¯à®•à®¿à®±à¯‡à®©à¯...",
+    listeningSub: "à®ªà¯‡à®šà¯à®µà®¤à¯ˆ à®¨à®¿à®±à¯à®¤à¯à®¤ à®•à¯€à®´à¯‡ à®…à®´à¯à®¤à¯à®¤à®µà¯à®®à¯",
+    stop: "à®¨à®¿à®±à¯à®¤à¯à®¤à¯",
+    yourQuestion: "à®‰à®™à¯à®•à®³à¯ à®•à¯‡à®³à¯à®µà®¿",
+    answer: "Sarkar Sahayak à®ªà®¤à®¿à®²à¯",
+    listenAudio: "à®•à¯à®°à®²à®¿à®²à¯ à®•à¯‡à®³à¯à®™à¯à®•à®³à¯ Â· Bulbul v3",
+    newQuestion: "à®ªà¯à®¤à®¿à®¯ à®•à¯‡à®³à¯à®µà®¿ à®•à¯‡à®³à¯à®™à¯à®•à®³à¯",
+    whereToGo: "à®Žà®™à¯à®•à¯ à®šà¯†à®²à¯à®² à®µà¯‡à®£à¯à®Ÿà¯à®®à¯",
+    feeTimeline: "à®•à®Ÿà¯à®Ÿà®£à®®à¯ / à®•à®¾à®²à®®à¯",
+    documents: "à®†à®µà®£à®™à¯à®•à®³à¯ à®ªà®Ÿà¯à®Ÿà®¿à®¯à®²à¯",
+    error: "à®à®¤à¯‹ à®¤à®µà®±à¯ à®¨à®Ÿà®¨à¯à®¤à®¤à¯. à®®à¯€à®£à¯à®Ÿà¯à®®à¯ à®®à¯à®¯à®±à¯à®šà®¿à®•à¯à®•à®µà¯à®®à¯.",
+    micError: "à®®à¯ˆà®•à¯à®°à¯‹à®ƒà®ªà¯‹à®©à¯ à®…à®©à¯à®®à®¤à®¿ à®•à®¿à®Ÿà¯ˆà®•à¯à®•à®µà®¿à®²à¯à®²à¯ˆ. à®…à®©à¯à®®à®¤à®¿ à®…à®³à®¿à®¤à¯à®¤à¯ à®®à¯€à®£à¯à®Ÿà¯à®®à¯ à®®à¯à®¯à®±à¯à®šà®¿à®•à¯à®•à®µà¯à®®à¯.",
+    retry: "à®®à¯€à®£à¯à®Ÿà¯à®®à¯ à®®à¯à®¯à®±à¯à®šà®¿ à®šà¯†à®¯à¯",
+    sttStep: "à®•à¯à®°à®²à¯ˆ à®‰à®°à¯ˆà®¯à®¾à®• à®®à®¾à®±à¯à®±à¯à®•à®¿à®±à¯‹à®®à¯ (Saaras v3)...",
+    llmStep: "Sarvam-105B à®ªà®¤à®¿à®²à¯ˆà®¤à¯ à®¤à®¯à®¾à®°à®¿à®•à¯à®•à®¿à®±à®¤à¯...",
+    ttsStep: "à®•à¯à®°à®²à¯ˆ à®‰à®°à¯à®µà®¾à®•à¯à®•à¯à®•à®¿à®±à¯‹à®®à¯ (Bulbul v3)...",
+    translitStep: "à®°à¯‹à®®à®©à¯ à®Žà®´à¯à®¤à¯à®¤à¯à®°à¯à®µà¯ˆ à®‰à®°à¯à®µà®¾à®•à¯à®•à¯à®•à®¿à®±à¯‹à®®à¯...",
+    docIdlePrompt: "à®†à®µà®£à®¤à¯à®¤à®¿à®©à¯ à®ªà¯à®•à¯ˆà®ªà¯à®ªà®Ÿà®¤à¯à®¤à¯ˆ à®Žà®Ÿà¯à®•à¯à®•à®µà¯à®®à¯ à®…à®²à¯à®²à®¤à¯ à®ªà®¤à®¿à®µà¯‡à®±à¯à®±à®µà¯à®®à¯",
+    docDropTitle: "à®‡à®™à¯à®•à¯‡ à®•à®¿à®³à®¿à®•à¯ à®šà¯†à®¯à¯à®¯à®µà¯à®®à¯",
+    docDropSub: "à®†à®¤à®¾à®°à¯ à®•à®¾à®°à¯à®Ÿà¯, à®°à¯‡à®·à®©à¯ à®•à®¾à®°à¯à®Ÿà¯, à®…à®²à¯à®²à®¤à¯ à®Žà®¨à¯à®¤ à®…à®°à®šà¯ à®†à®µà®£à®®à¯à®®à¯",
+    docCamera: "à®•à¯‡à®®à®°à®¾",
+    docUpload: "à®•à¯‡à®²à®°à®¿à®¯à®¿à®²à¯ à®‡à®°à¯à®¨à¯à®¤à¯ à®¤à¯‡à®°à¯à®¨à¯à®¤à¯†à®Ÿà¯",
+    docOcrStep: "à®†à®µà®£à®¤à¯à®¤à¯ˆà®ªà¯ à®ªà®Ÿà®¿à®•à¯à®•à®¿à®±à¯‹à®®à¯ (Sarvam Vision OCR)...",
+    docLidStep: "à®®à¯Šà®´à®¿à®¯à¯ˆà®•à¯ à®•à®£à¯à®Ÿà®±à®¿à®•à®¿à®±à¯‹à®®à¯ (Language ID)...",
+    docLlmStep: "Sarvam-105B à®µà®¿à®³à®•à¯à®•à¯à®•à®¿à®±à®¤à¯...",
+    docAnswerLabel: "à®‡à®¤à¯ à®Žà®©à¯à®© à®†à®µà®£à®®à¯",
+    docDetailsTitle: "à®®à¯à®•à¯à®•à®¿à®¯ à®¤à®•à®µà®²à¯",
+    docStepsTitle: "à®…à®Ÿà¯à®¤à¯à®¤à¯ à®Žà®©à¯à®© à®šà¯†à®¯à¯à®µà®¤à¯",
+    docNewScan: "à®ªà¯à®¤à®¿à®¯ à®†à®µà®£à®¤à¯à®¤à¯ˆ à®¸à¯à®•à¯‡à®©à¯ à®šà¯†à®¯à¯à®¯à®µà¯à®®à¯",
+    docError: "à®†à®µà®£à®¤à¯à®¤à¯ˆà®ªà¯ à®ªà®Ÿà®¿à®ªà¯à®ªà®¤à®¿à®²à¯ à®šà®¿à®•à¯à®•à®²à¯. à®¤à¯†à®³à®¿à®µà®¾à®© à®ªà¯à®•à¯ˆà®ªà¯à®ªà®Ÿà®®à¯ à®Žà®Ÿà¯à®¤à¯à®¤à¯ à®®à¯€à®£à¯à®Ÿà¯à®®à¯ à®®à¯à®¯à®±à¯à®šà®¿à®•à¯à®•à®µà¯à®®à¯.",
   },
   "en-IN": {
     tabVoice: "Ask by Voice",
@@ -132,9 +132,9 @@ const LABELS = {
     listening: "Listening...",
     listeningSub: "Press below to stop speaking",
     stop: "Stop",
-    yourQuestion: "🎙️ Your question",
-    answer: "🤖 Sarkar Sahayak's answer",
-    listenAudio: "Listen to audio · Bulbul v3",
+    yourQuestion: "Your question",
+    answer: "Sarkar Sahayak's answer",
+    listenAudio: "Listen to audio Â· Bulbul v3",
     newQuestion: "Ask a new question",
     whereToGo: "Where to go",
     feeTimeline: "Fee / Timeline",
@@ -154,7 +154,7 @@ const LABELS = {
     docOcrStep: "Reading the document (Sarvam Vision OCR)...",
     docLidStep: "Detecting language (Language ID)...",
     docLlmStep: "Sarvam-105B is explaining...",
-    docAnswerLabel: "📄 What this document is",
+    docAnswerLabel: "What this document is",
     docDetailsTitle: "Key details",
     docStepsTitle: "What to do next",
     docNewScan: "Scan another document",
@@ -164,32 +164,32 @@ const LABELS = {
 
 const CHIPS = {
   "hi-IN": [
-    { q: "राशन कार्ड कैसे बनवाएं?", label: "📋 राशन कार्ड" },
-    { q: "PM Kisan योजना की जानकारी दें", label: "🌾 PM Kisan" },
-    { q: "आयुष्मान भारत कार्ड कैसे बनेगा?", label: "🏥 आयुष्मान भारत" },
-    { q: "MNREGA में काम कैसे मिलेगा?", label: "🛠️ MNREGA" },
-    { q: "आधार से पैन लिंक कैसे करें?", label: "🪪 आधार-पैन लिंक" },
+    { q: "à¤°à¤¾à¤¶à¤¨ à¤•à¤¾à¤°à¥à¤¡ à¤•à¥ˆà¤¸à¥‡ à¤¬à¤¨à¤µà¤¾à¤à¤‚?", label: "à¤°à¤¾à¤¶à¤¨ à¤•à¤¾à¤°à¥à¤¡" },
+    { q: "PM Kisan à¤¯à¥‹à¤œà¤¨à¤¾ à¤•à¥€ à¤œà¤¾à¤¨à¤•à¤¾à¤°à¥€ à¤¦à¥‡à¤‚", label: "PM Kisan" },
+    { q: "à¤†à¤¯à¥à¤·à¥à¤®à¤¾à¤¨ à¤­à¤¾à¤°à¤¤ à¤•à¤¾à¤°à¥à¤¡ à¤•à¥ˆà¤¸à¥‡ à¤¬à¤¨à¥‡à¤—à¤¾?", label: "à¤†à¤¯à¥à¤·à¥à¤®à¤¾à¤¨ à¤­à¤¾à¤°à¤¤" },
+    { q: "MNREGA à¤®à¥‡à¤‚ à¤•à¤¾à¤® à¤•à¥ˆà¤¸à¥‡ à¤®à¤¿à¤²à¥‡à¤—à¤¾?", label: " MNREGA" },
+    { q: "à¤†à¤§à¤¾à¤° à¤¸à¥‡ à¤ªà¥ˆà¤¨ à¤²à¤¿à¤‚à¤• à¤•à¥ˆà¤¸à¥‡ à¤•à¤°à¥‡à¤‚?", label: "à¤†à¤§à¤¾à¤°-à¤ªà¥ˆà¤¨ à¤²à¤¿à¤‚à¤•" },
   ],
   "mr-IN": [
-    { q: "रेशन कार्ड कसे बनवायचे?", label: "📋 रेशन कार्ड" },
-    { q: "PM Kisan योजनेची माहिती द्या", label: "🌾 PM Kisan" },
-    { q: "आयुष्मान भारत कार्ड कसे बनवायचे?", label: "🏥 आयुष्मान भारत" },
-    { q: "मनरेगामध्ये काम कसे मिळेल?", label: "🛠️ मनरेगा" },
-    { q: "आधार आणि पॅन लिंक कसे करायचे?", label: "🪪 आधार-पॅन लिंक" },
+    { q: "à¤°à¥‡à¤¶à¤¨ à¤•à¤¾à¤°à¥à¤¡ à¤•à¤¸à¥‡ à¤¬à¤¨à¤µà¤¾à¤¯à¤šà¥‡?", label: "à¤°à¥‡à¤¶à¤¨ à¤•à¤¾à¤°à¥à¤¡" },
+    { q: "PM Kisan à¤¯à¥‹à¤œà¤¨à¥‡à¤šà¥€ à¤®à¤¾à¤¹à¤¿à¤¤à¥€ à¤¦à¥à¤¯à¤¾", label: "PM Kisan" },
+    { q: "à¤†à¤¯à¥à¤·à¥à¤®à¤¾à¤¨ à¤­à¤¾à¤°à¤¤ à¤•à¤¾à¤°à¥à¤¡ à¤•à¤¸à¥‡ à¤¬à¤¨à¤µà¤¾à¤¯à¤šà¥‡?", label: "à¤†à¤¯à¥à¤·à¥à¤®à¤¾à¤¨ à¤­à¤¾à¤°à¤¤" },
+    { q: "à¤®à¤¨à¤°à¥‡à¤—à¤¾à¤®à¤§à¥à¤¯à¥‡ à¤•à¤¾à¤® à¤•à¤¸à¥‡ à¤®à¤¿à¤³à¥‡à¤²?", label: " à¤®à¤¨à¤°à¥‡à¤—à¤¾" },
+    { q: "à¤†à¤§à¤¾à¤° à¤†à¤£à¤¿ à¤ªà¥…à¤¨ à¤²à¤¿à¤‚à¤• à¤•à¤¸à¥‡ à¤•à¤°à¤¾à¤¯à¤šà¥‡?", label: "à¤†à¤§à¤¾à¤°-à¤ªà¥…à¤¨ à¤²à¤¿à¤‚à¤•" },
   ],
   "ta-IN": [
-    { q: "ரேஷன் கார்டு எப்படி பெறுவது?", label: "📋 ரேஷன் கார்டு" },
-    { q: "PM Kisan திட்டம் பற்றி சொல்லுங்கள்", label: "🌾 PM Kisan" },
-    { q: "ஆயுஷ்மான் பாரத் கார்டு எப்படி பெறுவது?", label: "🏥 ஆயுஷ்மான் பாரத்" },
-    { q: "MNREGA-வில் வேலை எப்படி பெறுவது?", label: "🛠️ MNREGA" },
-    { q: "ஆதார் மற்றும் பான் இணைப்பது எப்படி?", label: "🪪 ஆதார்-பான்" },
+    { q: "à®°à¯‡à®·à®©à¯ à®•à®¾à®°à¯à®Ÿà¯ à®Žà®ªà¯à®ªà®Ÿà®¿ à®ªà¯†à®±à¯à®µà®¤à¯?", label: "à®°à¯‡à®·à®©à¯ à®•à®¾à®°à¯à®Ÿà¯" },
+    { q: "PM Kisan à®¤à®¿à®Ÿà¯à®Ÿà®®à¯ à®ªà®±à¯à®±à®¿ à®šà¯Šà®²à¯à®²à¯à®™à¯à®•à®³à¯", label: "PM Kisan" },
+    { q: "à®†à®¯à¯à®·à¯à®®à®¾à®©à¯ à®ªà®¾à®°à®¤à¯ à®•à®¾à®°à¯à®Ÿà¯ à®Žà®ªà¯à®ªà®Ÿà®¿ à®ªà¯†à®±à¯à®µà®¤à¯?", label: "à®†à®¯à¯à®·à¯à®®à®¾à®©à¯ à®ªà®¾à®°à®¤à¯" },
+    { q: "MNREGA-à®µà®¿à®²à¯ à®µà¯‡à®²à¯ˆ à®Žà®ªà¯à®ªà®Ÿà®¿ à®ªà¯†à®±à¯à®µà®¤à¯?", label: " MNREGA" },
+    { q: "à®†à®¤à®¾à®°à¯ à®®à®±à¯à®±à¯à®®à¯ à®ªà®¾à®©à¯ à®‡à®£à¯ˆà®ªà¯à®ªà®¤à¯ à®Žà®ªà¯à®ªà®Ÿà®¿?", label: "à®†à®¤à®¾à®°à¯-à®ªà®¾à®©à¯" },
   ],
   "en-IN": [
-    { q: "How do I get a ration card?", label: "📋 Ration Card" },
-    { q: "Tell me about the PM Kisan scheme", label: "🌾 PM Kisan" },
-    { q: "How do I get an Ayushman Bharat card?", label: "🏥 Ayushman Bharat" },
-    { q: "How do I get work under MNREGA?", label: "🛠️ MNREGA" },
-    { q: "How do I link Aadhaar with PAN?", label: "🪪 Aadhaar-PAN Link" },
+    { q: "How do I get a ration card?", label: "Ration Card" },
+    { q: "Tell me about the PM Kisan scheme", label: "PM Kisan" },
+    { q: "How do I get an Ayushman Bharat card?", label: "Ayushman Bharat" },
+    { q: "How do I get work under MNREGA?", label: " MNREGA" },
+    { q: "How do I link Aadhaar with PAN?", label: "Aadhaar-PAN Link" },
   ],
 };
 
@@ -199,6 +199,38 @@ const LANG_NAMES = {
   "ml-IN": "Malayalam", "pa-IN": "Punjabi", "od-IN": "Odia", "en-IN": "English",
   "unknown": "Unknown",
 };
+
+function cleanText(value) {
+  return String(value || "")
+    .replace(/\u00f0\u0178\S*\s*/g, "")
+    .replace(/\u00c3\u00b0\u00c5\u00b8\S*\s*/g, "")
+    .replace(/[\u2600-\u27BF]/g, "")
+    .replace(/\s+/g, " ")
+    .trim();
+}
+
+// ---------------------------------------------------------------------------
+// Theme switching
+// ---------------------------------------------------------------------------
+const themeToggle = document.getElementById("theme-toggle");
+const themeIcon = document.getElementById("theme-icon");
+const storedTheme = localStorage.getItem("sarkar-theme");
+const preferredTheme = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+
+function setTheme(theme) {
+  document.body.dataset.theme = theme;
+  localStorage.setItem("sarkar-theme", theme);
+  themeToggle.setAttribute("aria-label", theme === "dark" ? "Switch to light mode" : "Switch to dark mode");
+  themeIcon.innerHTML = theme === "dark"
+    ? '<path d="M21 12.79A9 9 0 0 1 11.21 3a7 7 0 1 0 9.79 9.79z"/>'
+    : '<path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm0 4a1 1 0 0 1-1-1v-1a1 1 0 1 1 2 0v1a1 1 0 0 1-1 1zm0-18a1 1 0 0 1-1-1V2a1 1 0 1 1 2 0v1a1 1 0 0 1-1 1zM4.93 19.07a1 1 0 0 1 0-1.41l.7-.71a1 1 0 0 1 1.42 1.42l-.71.7a1 1 0 0 1-1.41 0zM16.95 7.05a1 1 0 0 1 0-1.42l.71-.7a1 1 0 0 1 1.41 1.41l-.7.71a1 1 0 0 1-1.42 0zM2 13a1 1 0 1 1 0-2h1a1 1 0 1 1 0 2H2zm19 0a1 1 0 1 1 0-2h1a1 1 0 1 1 0 2h-1zM5.63 7.05l-.7-.71a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1-1.42 1.42zm12.03 12.02-.71-.7a1 1 0 0 1 1.42-1.42l.7.71a1 1 0 0 1-1.41 1.41z"/>';
+}
+
+themeToggle.addEventListener("click", () => {
+  setTheme(document.body.dataset.theme === "dark" ? "light" : "dark");
+});
+
+setTheme(storedTheme || preferredTheme);
 
 // ---------------------------------------------------------------------------
 // Tab switching
@@ -227,33 +259,33 @@ document.getElementById("lang-switch").addEventListener("click", (e) => {
 function applyLanguage() {
   const t = LABELS[currentLang];
 
-  document.getElementById("tab-voice-label").textContent = t.tabVoice;
-  document.getElementById("tab-doc-label").textContent = t.tabDoc;
+  document.getElementById("tab-voice-label").textContent = cleanText(t.tabVoice);
+  document.getElementById("tab-doc-label").textContent = cleanText(t.tabDoc);
 
   // Voice tab
-  document.getElementById("idle-prompt").textContent = t.idlePrompt;
-  document.getElementById("listening-label").textContent = t.listening;
-  document.getElementById("listening-sub").textContent = t.listeningSub;
-  document.getElementById("stop-btn").textContent = t.stop;
-  document.getElementById("voice-q-label").textContent = t.yourQuestion;
-  document.getElementById("voice-q-label-done").textContent = t.yourQuestion;
-  document.getElementById("voice-answer-label").textContent = t.answer;
-  document.getElementById("voice-checklist-title").textContent = t.documents;
-  document.getElementById("voice-where-label").textContent = t.whereToGo;
-  document.getElementById("voice-fee-label").textContent = t.feeTimeline;
-  document.getElementById("voice-new-question-btn").querySelector("span").textContent = t.newQuestion;
+  document.getElementById("idle-prompt").textContent = cleanText(t.idlePrompt);
+  document.getElementById("listening-label").textContent = cleanText(t.listening);
+  document.getElementById("listening-sub").textContent = cleanText(t.listeningSub);
+  document.getElementById("stop-btn").textContent = cleanText(t.stop);
+  document.getElementById("voice-q-label").textContent = cleanText(t.yourQuestion);
+  document.getElementById("voice-q-label-done").textContent = cleanText(t.yourQuestion);
+  document.getElementById("voice-answer-label").textContent = cleanText(t.answer);
+  document.getElementById("voice-checklist-title").textContent = cleanText(t.documents);
+  document.getElementById("voice-where-label").textContent = cleanText(t.whereToGo);
+  document.getElementById("voice-fee-label").textContent = cleanText(t.feeTimeline);
+  document.getElementById("voice-new-question-btn").querySelector("span").textContent = cleanText(t.newQuestion);
 
   // Document tab
-  document.getElementById("doc-idle-prompt").textContent = t.docIdlePrompt;
-  document.getElementById("doc-drop-title").textContent = t.docDropTitle;
-  document.getElementById("doc-drop-sub").textContent = t.docDropSub;
-  document.getElementById("doc-camera-label").textContent = t.docCamera;
-  document.getElementById("doc-upload-label").textContent = t.docUpload;
-  document.getElementById("doc-answer-label").textContent = t.docAnswerLabel;
-  document.getElementById("doc-details-title").textContent = t.docDetailsTitle;
-  document.getElementById("doc-steps-title").textContent = t.docStepsTitle;
-  document.getElementById("doc-where-label").textContent = t.whereToGo;
-  document.getElementById("doc-new-scan-btn").querySelector("span").textContent = t.docNewScan;
+  document.getElementById("doc-idle-prompt").textContent = cleanText(t.docIdlePrompt);
+  document.getElementById("doc-drop-title").textContent = cleanText(t.docDropTitle);
+  document.getElementById("doc-drop-sub").textContent = cleanText(t.docDropSub);
+  document.getElementById("doc-camera-label").textContent = cleanText(t.docCamera);
+  document.getElementById("doc-upload-label").textContent = cleanText(t.docUpload);
+  document.getElementById("doc-answer-label").textContent = cleanText(t.docAnswerLabel);
+  document.getElementById("doc-details-title").textContent = cleanText(t.docDetailsTitle);
+  document.getElementById("doc-steps-title").textContent = cleanText(t.docStepsTitle);
+  document.getElementById("doc-where-label").textContent = cleanText(t.whereToGo);
+  document.getElementById("doc-new-scan-btn").querySelector("span").textContent = cleanText(t.docNewScan);
 
   // Rebuild voice chips
   const chipsContainer = document.getElementById("chips");
@@ -261,7 +293,7 @@ function applyLanguage() {
   CHIPS[currentLang].forEach((c) => {
     const span = document.createElement("span");
     span.className = "chip";
-    span.textContent = c.label;
+    span.textContent = cleanText(c.label);
     span.dataset.q = c.q;
     span.addEventListener("click", () => askTextQuestion(c.q));
     chipsContainer.appendChild(span);
@@ -423,17 +455,17 @@ function renderVoiceAnswer(data) {
   const pills = document.getElementById("voice-meta-pills");
   pills.innerHTML = "";
   if (data.detected_language) {
-    pills.appendChild(makePill(`🎙️ ${LANG_NAMES[data.detected_language] || data.detected_language}`, "#7F77DD"));
+    pills.appendChild(makePill(`Detected: ${LANG_NAMES[data.detected_language] || data.detected_language}`, "#7F77DD"));
   }
   if (data.answer_language) {
-    pills.appendChild(makePill(`💬 ${LANG_NAMES[data.answer_language] || data.answer_language}`, "#1D9E75"));
+    pills.appendChild(makePill(`Reply: ${LANG_NAMES[data.answer_language] || data.answer_language}`, "#1D9E75"));
   }
 
   // Transliteration
   const translitEl = document.getElementById("voice-translit-text");
   if (data.transliteration) {
     translitEl.style.display = "block";
-    translitEl.textContent = "🔤 " + data.transliteration;
+    translitEl.textContent = data.transliteration;
   } else {
     translitEl.style.display = "none";
   }
@@ -444,7 +476,7 @@ function renderVoiceAnswer(data) {
   if (data.audio_base64) {
     audioEl.src = "data:audio/wav;base64," + data.audio_base64;
     audioPlayer.style.display = "flex";
-    document.getElementById("voice-audio-label").textContent = t.listenAudio;
+    document.getElementById("voice-audio-label").textContent = cleanText(t.listenAudio);
     resetPlayer("voice");
   } else {
     audioPlayer.style.display = "none";
@@ -455,7 +487,7 @@ function renderVoiceAnswer(data) {
   const docs = answer.documents || [];
   if (docs.length > 0) {
     checklistCard.style.display = "block";
-    document.getElementById("voice-checklist-title").textContent = answer.scheme_name || t.documents;
+    document.getElementById("voice-checklist-title").textContent = cleanText(answer.scheme_name || t.documents);
     const body = document.getElementById("voice-checklist-body");
     body.innerHTML = "";
     docs.forEach((doc, i) => {
@@ -471,9 +503,9 @@ function renderVoiceAnswer(data) {
       body.appendChild(row);
     });
     document.getElementById("voice-checklist-count").textContent = `0 / ${docs.length}`;
-    document.getElementById("voice-where-to-go").textContent = answer.where_to_go || "—";
+    document.getElementById("voice-where-to-go").textContent = answer.where_to_go || "â€”";
     document.getElementById("voice-fee-timeline").textContent =
-      [answer.fee, answer.timeline].filter(Boolean).join(" · ") || "—";
+      [answer.fee, answer.timeline].filter(Boolean).join(" Â· ") || "â€”";
   } else {
     checklistCard.style.display = "none";
   }
@@ -484,7 +516,7 @@ function renderVoiceAnswer(data) {
 function showVoiceError(message) {
   document.getElementById("voice-error-message").textContent = message;
   const retryBtn = document.getElementById("voice-error-retry-btn");
-  retryBtn.querySelector("span").textContent = LABELS[currentLang].retry;
+  retryBtn.querySelector("span").textContent = cleanText(LABELS[currentLang].retry);
   showVoiceState("error");
 }
 
@@ -511,21 +543,20 @@ function showDocState(name) {
 }
 
 const docFileInput = document.getElementById("doc-file-input");
+const docCameraInput = document.getElementById("doc-camera-input");
 const docDrop = document.getElementById("doc-drop");
 const docCameraBtn = document.getElementById("doc-camera-btn");
 const docUploadBtn = document.getElementById("doc-upload-btn");
 
 docDrop.addEventListener("click", () => docFileInput.click());
-docUploadBtn.addEventListener("click", () => {
-  docFileInput.removeAttribute("capture");
-  docFileInput.click();
-});
-docCameraBtn.addEventListener("click", () => {
-  docFileInput.setAttribute("capture", "environment");
-  docFileInput.click();
-});
+docUploadBtn.addEventListener("click", () => docFileInput.click());
+docCameraBtn.addEventListener("click", () => docCameraInput.click());
 
 docFileInput.addEventListener("change", (e) => {
+  const file = e.target.files[0];
+  if (file) handleDocumentUpload(file);
+});
+docCameraInput.addEventListener("change", (e) => {
   const file = e.target.files[0];
   if (file) handleDocumentUpload(file);
 });
@@ -596,20 +627,20 @@ function renderDocumentAnswer(data) {
   const pills = document.getElementById("doc-meta-pills");
   pills.innerHTML = "";
   if (data.document_language) {
-    pills.appendChild(makePill(`📄 ${LANG_NAMES[data.document_language] || data.document_language}`, "#BA7517"));
+    pills.appendChild(makePill(`Document: ${LANG_NAMES[data.document_language] || data.document_language}`, "#BA7517"));
   }
   if (data.answer_language) {
-    pills.appendChild(makePill(`💬 ${LANG_NAMES[data.answer_language] || data.answer_language}`, "#1D9E75"));
+    pills.appendChild(makePill(`Reply: ${LANG_NAMES[data.answer_language] || data.answer_language}`, "#1D9E75"));
   }
   if (answer.document_type) {
-    pills.appendChild(makePill(`🏷️ ${answer.document_type}`, "#7F77DD"));
+    pills.appendChild(makePill(`Type: ${answer.document_type}`, "#7F77DD"));
   }
 
   // Transliteration
   const translitEl = document.getElementById("doc-translit-text");
   if (data.transliteration) {
     translitEl.style.display = "block";
-    translitEl.textContent = "🔤 " + data.transliteration;
+    translitEl.textContent = data.transliteration;
   } else {
     translitEl.style.display = "none";
   }
@@ -620,7 +651,7 @@ function renderDocumentAnswer(data) {
   if (data.audio_base64) {
     audioEl.src = "data:audio/wav;base64," + data.audio_base64;
     audioPlayer.style.display = "flex";
-    document.getElementById("doc-audio-label").textContent = t.listenAudio;
+    document.getElementById("doc-audio-label").textContent = cleanText(t.listenAudio);
     resetPlayer("doc");
   } else {
     audioPlayer.style.display = "none";
@@ -673,7 +704,7 @@ function renderDocumentAnswer(data) {
 function showDocError(message) {
   document.getElementById("doc-error-message").textContent = message;
   const retryBtn = document.getElementById("doc-error-retry-btn");
-  retryBtn.querySelector("span").textContent = LABELS[currentLang].retry;
+  retryBtn.querySelector("span").textContent = cleanText(LABELS[currentLang].retry);
   showDocState("error");
 }
 
@@ -681,6 +712,7 @@ document.getElementById("doc-new-scan-btn").addEventListener("click", () => {
   document.getElementById("audio-element").pause();
   resetPlayer("doc");
   docFileInput.value = "";
+  docCameraInput.value = "";
   selectedDocFile = null;
   showDocState("idle");
 });
@@ -692,7 +724,7 @@ document.getElementById("doc-error-retry-btn").addEventListener("click", () => s
 function setStepActive(id, label) {
   const el = document.getElementById(id);
   el.style.display = "flex";
-  el.querySelector("span").textContent = label;
+  el.querySelector("span").textContent = cleanText(label);
 }
 
 function setStepDone(id) {
@@ -719,7 +751,7 @@ function toggleDoc(row, prefix) {
 function makePill(text, color) {
   const span = document.createElement("span");
   span.className = "meta-pill";
-  span.innerHTML = `<span class="dot" style="background:${color}"></span>${escapeHtml(text)}`;
+  span.innerHTML = `<span class="dot" style="background:${color}"></span>${escapeHtml(cleanText(text))}`;
   return span;
 }
 
@@ -777,3 +809,5 @@ function resetPlayer(prefix) {
 
 // ---------- Init ----------
 applyLanguage();
+
+

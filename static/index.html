@@ -8,26 +8,52 @@
 <link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --green: #1D9E75;
-    --green-light: #E1F5EE;
-    --green-border: #9FE1CB;
-    --green-dark: #0F6E56;
-    --green-darker: #085041;
-    --amber: #BA7517;
-    --amber-light: #FAEEDA;
-    --amber-border: #F0D9A8;
-    --amber-dark: #854F0B;
+    --green: #0F8A68;
+    --green-light: #E8F5F1;
+    --green-border: #A7D8CB;
+    --green-dark: #0A6B52;
+    --green-darker: #064536;
+    --amber: #9A6414;
+    --amber-light: #FFF5E5;
+    --amber-border: #E7C98C;
+    --amber-dark: #764908;
     --red: #E24B4A;
     --red-light: #FCEBEB;
     --red-dark: #A32D2D;
-    --bg: #F7F6F2;
+    --bg: #F4F6F5;
     --card: #FFFFFF;
+    --surface: #FAFBFA;
     --text-primary: #1F2421;
     --text-secondary: #5C6660;
     --text-tertiary: #9AA39C;
-    --border: #E6E4DD;
-    --radius-lg: 20px;
-    --radius-md: 12px;
+    --border: #DDE3DF;
+    --shadow: 0 18px 55px rgba(28, 39, 34, 0.12);
+    --radius-lg: 18px;
+    --radius-md: 10px;
+    color-scheme: light;
+  }
+
+  body[data-theme="dark"] {
+    --green: #27B58D;
+    --green-light: #12392F;
+    --green-border: #1F6C58;
+    --green-dark: #7CE0C3;
+    --green-darker: #BDF3E4;
+    --amber: #E6B75C;
+    --amber-light: #322615;
+    --amber-border: #735221;
+    --amber-dark: #F2D18E;
+    --red-light: #3B1F22;
+    --red-dark: #FFB2B1;
+    --bg: #101413;
+    --card: #171D1B;
+    --surface: #1D2522;
+    --text-primary: #EDF3F0;
+    --text-secondary: #B4C1BB;
+    --text-tertiary: #84928C;
+    --border: #2D3834;
+    --shadow: 0 22px 70px rgba(0, 0, 0, 0.42);
+    color-scheme: dark;
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -41,6 +67,7 @@
     align-items: center;
     justify-content: center;
     padding: 24px;
+    transition: background 0.2s ease, color 0.2s ease;
   }
 
   .hindi { font-family: 'Hind', sans-serif; }
@@ -52,7 +79,7 @@
     border-radius: var(--radius-lg);
     border: 1px solid var(--border);
     overflow: hidden;
-    box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 8px 32px rgba(31,36,33,0.06);
+    box-shadow: var(--shadow);
   }
 
   /* HEADER */
@@ -67,7 +94,7 @@
   .brand { display: flex; align-items: center; gap: 12px; }
   .brand-icon {
     width: 38px; height: 38px; border-radius: 10px;
-    background: linear-gradient(135deg, var(--green), #14785A);
+    background: var(--green);
     display: flex; align-items: center; justify-content: center;
     color: white; font-size: 18px; font-weight: 700;
     flex-shrink: 0;
@@ -75,6 +102,7 @@
   .brand-name { font-size: 15px; font-weight: 700; line-height: 1.2; }
   .brand-sub { font-size: 12px; color: var(--text-tertiary); }
 
+  .header-actions { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
   .lang-switch { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
   .lang-btn {
     padding: 5px 11px; border-radius: 14px; font-size: 12px; font-weight: 500;
@@ -83,6 +111,15 @@
   }
   .lang-btn.active { background: var(--green); color: white; border-color: var(--green); }
   .lang-btn:hover:not(.active) { background: var(--bg); }
+  .theme-btn {
+    width: 34px; height: 34px; border-radius: 50%;
+    border: 1px solid var(--border); background: var(--surface);
+    color: var(--text-secondary); cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s ease;
+  }
+  .theme-btn:hover { color: var(--green-dark); border-color: var(--green-border); }
+  .theme-btn svg { width: 16px; height: 16px; }
 
   /* TABS */
   .tabs { display: flex; gap: 4px; }
@@ -97,7 +134,7 @@
   .tab-btn.active { color: var(--green-dark); border-bottom-color: var(--green); }
 
   /* MAIN */
-  main { padding: 24px 22px 22px; }
+  main { padding: 28px 28px 28px; }
 
   .panel { display: none; }
   .panel.active { display: block; }
@@ -146,24 +183,24 @@
 
   /* DOCUMENT UPLOAD */
   .doc-drop {
-    border: 2px dashed var(--amber-border); border-radius: var(--radius-lg);
-    background: var(--amber-light); padding: 36px 20px; text-align: center;
+    border: 1.5px dashed var(--amber-border); border-radius: var(--radius-lg);
+    background: var(--amber-light); padding: 40px 20px; text-align: center;
     cursor: pointer; margin-bottom: 18px; transition: all 0.15s;
   }
-  .doc-drop:hover { background: #F7E6C4; }
+  .doc-drop:hover { border-color: var(--amber); transform: translateY(-1px); }
   .doc-drop svg { width: 40px; height: 40px; fill: var(--amber-dark); margin-bottom: 12px; }
   .doc-drop-title { font-size: 15px; font-weight: 600; color: var(--amber-dark); margin-bottom: 4px; font-family: 'Hind', sans-serif; }
   .doc-drop-sub { font-size: 12px; color: #9C7A3F; font-family: 'Hind', sans-serif; }
   .doc-buttons { display: flex; gap: 8px; }
   .doc-btn {
-    flex: 1; padding: 11px; border-radius: var(--radius-md);
-    border: 1px solid var(--border); background: var(--card);
+    flex: 1; padding: 12px; border-radius: var(--radius-md);
+    border: 1px solid var(--border); background: var(--surface);
     font-size: 13px; font-weight: 600; cursor: pointer;
     display: flex; align-items: center; justify-content: center; gap: 6px;
     font-family: 'Hind', sans-serif; color: var(--text-primary);
     transition: all 0.15s;
   }
-  .doc-btn:hover { background: var(--bg); }
+  .doc-btn:hover { background: var(--green-light); border-color: var(--green-border); color: var(--green-dark); }
   .doc-btn svg { width: 16px; height: 16px; }
   .doc-preview { width: 100%; border-radius: var(--radius-md); margin-bottom: 14px; max-height: 220px; object-fit: contain; background: var(--bg); }
 
@@ -207,7 +244,7 @@
   .step-check { width: 16px; height: 16px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
 
   /* CARDS */
-  .qa-card { background: var(--bg); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 12px; border: 1px solid var(--border); }
+  .qa-card { background: var(--surface); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 12px; border: 1px solid var(--border); }
   .qa-label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; display: flex; align-items: center; gap: 5px; text-transform: uppercase; letter-spacing: 0.04em; font-family: 'DM Sans', sans-serif; }
   .qa-text { font-size: 15px; color: var(--text-primary); font-family: 'Hind', sans-serif; line-height: 1.5; }
 
@@ -226,7 +263,7 @@
 
   /* AUDIO PLAYER */
   .audio-player {
-    background: var(--bg); border-radius: var(--radius-md); padding: 10px 14px;
+    background: var(--surface); border-radius: var(--radius-md); padding: 10px 14px;
     border: 1px solid var(--border); display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
   }
   .play-btn {
@@ -271,7 +308,7 @@
   .meta-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
   .meta-pill {
     font-size: 11px; padding: 4px 10px; border-radius: 12px;
-    background: var(--bg); border: 1px solid var(--border); color: var(--text-secondary);
+    background: var(--surface); border: 1px solid var(--border); color: var(--text-secondary);
     display: flex; align-items: center; gap: 4px; font-family: 'Hind', sans-serif;
   }
   .meta-pill .dot { width: 6px; height: 6px; border-radius: 50%; }
@@ -296,7 +333,7 @@
 
   /* FOOTER */
   footer {
-    padding: 11px 22px; border-top: 1px solid var(--border);
+    padding: 12px 28px; border-top: 1px solid var(--border);
     display: flex; align-items: center; justify-content: space-between;
   }
   .footer-text { font-size: 11px; color: var(--text-tertiary); }
@@ -322,11 +359,16 @@
           <div class="brand-sub hindi">सरकारी योजना सहायक</div>
         </div>
       </div>
-      <div class="lang-switch" id="lang-switch">
-        <button class="lang-btn active hindi" data-lang="hi-IN">हिंदी</button>
-        <button class="lang-btn hindi" data-lang="mr-IN">मराठी</button>
-        <button class="lang-btn hindi" data-lang="ta-IN">தமிழ்</button>
-        <button class="lang-btn" data-lang="en-IN">EN</button>
+      <div class="header-actions">
+        <div class="lang-switch" id="lang-switch">
+          <button class="lang-btn active hindi" data-lang="hi-IN">हिंदी</button>
+          <button class="lang-btn hindi" data-lang="mr-IN">मराठी</button>
+          <button class="lang-btn hindi" data-lang="ta-IN">தமிழ்</button>
+          <button class="lang-btn" data-lang="en-IN">EN</button>
+        </div>
+        <button class="theme-btn" id="theme-toggle" aria-label="Switch to dark mode" title="Switch theme">
+          <svg id="theme-icon" viewBox="0 0 24 24" fill="currentColor"><path d="M12 18a6 6 0 1 0 0-12 6 6 0 0 0 0 12zm0 4a1 1 0 0 1-1-1v-1a1 1 0 1 1 2 0v1a1 1 0 0 1-1 1zm0-18a1 1 0 0 1-1-1V2a1 1 0 1 1 2 0v1a1 1 0 0 1-1 1zM4.93 19.07a1 1 0 0 1 0-1.41l.7-.71a1 1 0 0 1 1.42 1.42l-.71.7a1 1 0 0 1-1.41 0zM16.95 7.05a1 1 0 0 1 0-1.42l.71-.7a1 1 0 0 1 1.41 1.41l-.7.71a1 1 0 0 1-1.42 0zM2 13a1 1 0 1 1 0-2h1a1 1 0 1 1 0 2H2zm19 0a1 1 0 1 1 0-2h1a1 1 0 1 1 0 2h-1zM5.63 7.05l-.7-.71a1 1 0 0 1 1.41-1.41l.71.7a1 1 0 0 1-1.42 1.42zm12.03 12.02-.71-.7a1 1 0 0 1 1.42-1.42l.7.71a1 1 0 0 1-1.41 1.41z"/></svg>
+        </button>
       </div>
     </div>
     <div class="tabs">
@@ -378,7 +420,7 @@
       <div class="state" id="voice-state-processing">
         <div class="processing-wrap">
           <div class="qa-card">
-            <div class="qa-label" id="voice-q-label">🎙️ आपका सवाल</div>
+            <div class="qa-label" id="voice-q-label">आपका सवाल</div>
             <div class="qa-text" id="voice-processing-question">—</div>
           </div>
           <div class="step-row" id="voice-step-stt">
@@ -414,7 +456,7 @@
       <!-- DONE STATE -->
       <div class="state" id="voice-state-done">
         <div class="qa-card">
-          <div class="qa-label" id="voice-q-label-done">🎙️ आपका सवाल</div>
+          <div class="qa-label" id="voice-q-label-done">आपका सवाल</div>
           <div class="qa-text" id="voice-done-question">—</div>
         </div>
 
@@ -422,8 +464,8 @@
 
         <div class="answer-card">
           <div class="answer-header">
-            <span class="hindi" id="voice-answer-label">🤖 Sarkar Sahayak का जवाब</span>
-            <span style="font-size:10px;">✨ Sarvam-105B</span>
+            <span class="hindi" id="voice-answer-label">Sarkar Sahayak का जवाब</span>
+            <span style="font-size:10px;">Sarvam-105B</span>
           </div>
           <div class="answer-text" id="voice-answer-text">—</div>
           <div class="translit-text" id="voice-translit-text" style="display:none;"></div>
@@ -480,7 +522,8 @@
           <div class="doc-drop-sub" id="doc-drop-sub">आधार कार्ड, राशन कार्ड, या कोई भी सरकारी दस्तावेज़</div>
         </div>
 
-        <input type="file" id="doc-file-input" accept="image/*" capture="environment" style="display:none;">
+        <input type="file" id="doc-file-input" accept="image/*" style="display:none;">
+        <input type="file" id="doc-camera-input" accept="image/*" capture="environment" style="display:none;">
 
         <div class="doc-buttons">
           <button class="doc-btn" id="doc-camera-btn">
@@ -534,8 +577,8 @@
 
         <div class="answer-card amber">
           <div class="answer-header">
-            <span class="hindi" id="doc-answer-label">📄 यह दस्तावेज़ क्या है</span>
-            <span style="font-size:10px;">✨ Sarvam Vision + 105B</span>
+            <span class="hindi" id="doc-answer-label">यह दस्तावेज़ क्या है</span>
+            <span style="font-size:10px;">Sarvam Vision + 105B</span>
           </div>
           <div class="answer-text" id="doc-answer-text">—</div>
           <div class="translit-text" id="doc-translit-text" style="display:none;"></div>
