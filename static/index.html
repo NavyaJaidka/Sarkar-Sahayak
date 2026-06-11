@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Sarkar Sahayak — सरकारी योजना सहायक</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --green: #1D9E75;
+    --green-light: #E1F5EE;
+    --green-border: #9FE1CB;
+    --green-dark: #0F6E56;
+    --green-darker: #085041;
+    --amber: #BA7517;
+    --amber-light: #FAEEDA;
+    --amber-border: #F0D9A8;
+    --amber-dark: #854F0B;
+    --red: #E24B4A;
+    --red-light: #FCEBEB;
+    --red-dark: #A32D2D;
+    --bg: #F7F6F2;
+    --card: #FFFFFF;
+    --text-primary: #1F2421;
+    --text-secondary: #5C6660;
+    --text-tertiary: #9AA39C;
+    --border: #E6E4DD;
+    --radius-lg: 20px;
+    --radius-md: 12px;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text-primary);
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+  }
+
+  .hindi { font-family: 'Hind', sans-serif; }
+
+  .app {
+    width: 100%;
+    max-width: 480px;
+    background: var(--card);
+    border-radius: var(--radius-lg);
+    border: 1px solid var(--border);
+    overflow: hidden;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.03), 0 8px 32px rgba(31,36,33,0.06);
+  }
+
+  /* HEADER */
+  header {
+    padding: 18px 22px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .header-top {
+    display: flex; align-items: center; justify-content: space-between;
+    padding-bottom: 14px;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand-icon {
+    width: 38px; height: 38px; border-radius: 10px;
+    background: linear-gradient(135deg, var(--green), #14785A);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-size: 18px; font-weight: 700;
+    flex-shrink: 0;
+  }
+  .brand-name { font-size: 15px; font-weight: 700; line-height: 1.2; }
+  .brand-sub { font-size: 12px; color: var(--text-tertiary); }
+
+  .lang-switch { display: flex; gap: 4px; flex-wrap: wrap; justify-content: flex-end; }
+  .lang-btn {
+    padding: 5px 11px; border-radius: 14px; font-size: 12px; font-weight: 500;
+    border: 1px solid var(--border); background: transparent; color: var(--text-secondary);
+    cursor: pointer; transition: all 0.15s; font-family: 'Hind', sans-serif;
+  }
+  .lang-btn.active { background: var(--green); color: white; border-color: var(--green); }
+  .lang-btn:hover:not(.active) { background: var(--bg); }
+
+  /* TABS */
+  .tabs { display: flex; gap: 4px; }
+  .tab-btn {
+    flex: 1; padding: 10px; border: none; background: transparent;
+    font-size: 13px; font-weight: 600; color: var(--text-tertiary);
+    cursor: pointer; border-bottom: 2px solid transparent;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    transition: all 0.15s; font-family: 'Hind', sans-serif;
+  }
+  .tab-btn svg { width: 16px; height: 16px; }
+  .tab-btn.active { color: var(--green-dark); border-bottom-color: var(--green); }
+
+  /* MAIN */
+  main { padding: 24px 22px 22px; }
+
+  .panel { display: none; }
+  .panel.active { display: block; }
+
+  .prompt-text {
+    text-align: center; font-size: 15px; color: var(--text-secondary);
+    margin-bottom: 26px; font-family: 'Hind', sans-serif;
+  }
+
+  /* MIC BUTTON */
+  .mic-wrap {
+    display: flex; justify-content: center; margin-bottom: 28px; position: relative; height: 96px;
+  }
+  .ripple {
+    position: absolute; width: 88px; height: 88px; border-radius: 50%;
+    border: 2px solid var(--green); opacity: 0; pointer-events: none;
+  }
+  .ripple.active { animation: ripple 1.6s ease-out infinite; }
+  .ripple.active.r2 { animation-delay: 0.6s; }
+  @keyframes ripple {
+    0% { transform: scale(1); opacity: 0.55; }
+    100% { transform: scale(2.1); opacity: 0; }
+  }
+  .mic-btn {
+    position: relative; z-index: 2; width: 88px; height: 88px; border-radius: 50%;
+    background: var(--green); border: none; cursor: pointer;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform 0.12s, background 0.2s;
+    box-shadow: 0 6px 20px rgba(29, 158, 117, 0.35);
+  }
+  .mic-btn:active { transform: scale(0.95); }
+  .mic-btn.recording { background: var(--red); box-shadow: 0 6px 20px rgba(226, 75, 74, 0.35); }
+  .mic-btn svg { width: 32px; height: 32px; }
+
+  /* QUICK CHIPS */
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; }
+  .chip {
+    display: inline-flex; align-items: center; gap: 6px;
+    padding: 7px 14px; border-radius: 20px;
+    background: var(--green-light); color: var(--green-dark);
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    border: 1px solid var(--green-border); transition: background 0.15s;
+    font-family: 'Hind', sans-serif;
+  }
+  .chip:hover { background: var(--green-border); }
+
+  /* DOCUMENT UPLOAD */
+  .doc-drop {
+    border: 2px dashed var(--amber-border); border-radius: var(--radius-lg);
+    background: var(--amber-light); padding: 36px 20px; text-align: center;
+    cursor: pointer; margin-bottom: 18px; transition: all 0.15s;
+  }
+  .doc-drop:hover { background: #F7E6C4; }
+  .doc-drop svg { width: 40px; height: 40px; fill: var(--amber-dark); margin-bottom: 12px; }
+  .doc-drop-title { font-size: 15px; font-weight: 600; color: var(--amber-dark); margin-bottom: 4px; font-family: 'Hind', sans-serif; }
+  .doc-drop-sub { font-size: 12px; color: #9C7A3F; font-family: 'Hind', sans-serif; }
+  .doc-buttons { display: flex; gap: 8px; }
+  .doc-btn {
+    flex: 1; padding: 11px; border-radius: var(--radius-md);
+    border: 1px solid var(--border); background: var(--card);
+    font-size: 13px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: 'Hind', sans-serif; color: var(--text-primary);
+    transition: all 0.15s;
+  }
+  .doc-btn:hover { background: var(--bg); }
+  .doc-btn svg { width: 16px; height: 16px; }
+  .doc-preview { width: 100%; border-radius: var(--radius-md); margin-bottom: 14px; max-height: 220px; object-fit: contain; background: var(--bg); }
+
+  /* STATES */
+  .state { display: none; }
+  .state.active { display: block; }
+
+  /* LISTENING STATE */
+  .listening-wrap { text-align: center; padding: 16px 0; }
+  .wave-bars { display: flex; justify-content: center; align-items: flex-end; height: 40px; gap: 4px; margin-bottom: 18px; }
+  .bar { width: 4px; border-radius: 2px; background: var(--red); animation: wave 0.9s ease-in-out infinite; }
+  .bar:nth-child(1) { animation-delay: 0s; }
+  .bar:nth-child(2) { animation-delay: 0.1s; }
+  .bar:nth-child(3) { animation-delay: 0.2s; }
+  .bar:nth-child(4) { animation-delay: 0.3s; }
+  .bar:nth-child(5) { animation-delay: 0.15s; }
+  .bar:nth-child(6) { animation-delay: 0.25s; }
+  .bar:nth-child(7) { animation-delay: 0.05s; }
+  @keyframes wave { 0%, 100% { height: 8px; } 50% { height: 32px; } }
+  .listening-label { font-size: 15px; font-weight: 600; color: var(--red); margin-bottom: 4px; font-family: 'Hind', sans-serif; }
+  .listening-sub { font-size: 12px; color: var(--text-tertiary); margin-bottom: 18px; font-family: 'Hind', sans-serif; }
+  .stop-btn {
+    padding: 9px 22px; border-radius: 20px; background: transparent;
+    border: 1px solid var(--red); color: var(--red-dark); font-size: 13px;
+    font-weight: 500; cursor: pointer; font-family: 'Hind', sans-serif;
+  }
+
+  /* PROCESSING STATE */
+  .processing-wrap { padding: 8px 0; }
+  .spinner {
+    width: 16px; height: 16px; border: 2.5px solid var(--green);
+    border-top-color: transparent; border-radius: 50%;
+    animation: spin 0.8s linear infinite; flex-shrink: 0;
+  }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .step-row {
+    display: flex; align-items: center; gap: 10px; padding: 10px 0;
+    font-size: 13px; color: var(--text-secondary); font-family: 'Hind', sans-serif;
+  }
+  .step-row.done { color: var(--green-dark); }
+  .step-check { width: 16px; height: 16px; border-radius: 50%; background: var(--green-light); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+  /* CARDS */
+  .qa-card { background: var(--bg); border-radius: var(--radius-md); padding: 12px 16px; margin-bottom: 12px; border: 1px solid var(--border); }
+  .qa-label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; display: flex; align-items: center; gap: 5px; text-transform: uppercase; letter-spacing: 0.04em; font-family: 'DM Sans', sans-serif; }
+  .qa-text { font-size: 15px; color: var(--text-primary); font-family: 'Hind', sans-serif; line-height: 1.5; }
+
+  .answer-card { background: var(--green-light); border-radius: var(--radius-md); padding: 14px 16px; border: 1px solid var(--green-border); margin-bottom: 14px; }
+  .answer-card.amber { background: var(--amber-light); border-color: var(--amber-border); }
+  .answer-header { font-size: 11px; color: var(--green-dark); margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; text-transform: uppercase; letter-spacing: 0.04em; }
+  .answer-card.amber .answer-header { color: var(--amber-dark); }
+  .answer-text { font-size: 15px; color: var(--green-darker); line-height: 1.7; font-family: 'Hind', sans-serif; }
+  .answer-card.amber .answer-text { color: #5F3D08; }
+
+  .translit-text {
+    font-size: 12px; color: var(--text-tertiary); font-style: italic;
+    margin-top: 8px; padding-top: 8px; border-top: 1px dashed var(--border);
+    font-family: 'DM Sans', sans-serif;
+  }
+
+  /* AUDIO PLAYER */
+  .audio-player {
+    background: var(--bg); border-radius: var(--radius-md); padding: 10px 14px;
+    border: 1px solid var(--border); display: flex; align-items: center; gap: 12px; margin-bottom: 14px;
+  }
+  .play-btn {
+    width: 36px; height: 36px; border-radius: 50%; background: var(--green); border: none;
+    cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .play-btn svg { width: 14px; height: 14px; fill: white; }
+  .audio-info { flex: 1; }
+  .audio-label { font-size: 11px; color: var(--text-tertiary); margin-bottom: 4px; font-family: 'Hind', sans-serif; }
+  .progress-track { height: 3px; background: var(--border); border-radius: 2px; overflow: hidden; }
+  .progress-fill { width: 0%; height: 100%; background: var(--green); border-radius: 2px; transition: width 0.1s linear; }
+
+  /* CHECKLIST */
+  .checklist-card { background: var(--card); border-radius: var(--radius-md); border: 1px solid var(--border); margin-bottom: 14px; overflow: hidden; }
+  .checklist-header { padding: 12px 16px; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; }
+  .checklist-title { font-size: 13px; font-weight: 600; font-family: 'Hind', sans-serif; }
+  .checklist-count { font-size: 11px; background: var(--green-light); color: var(--green-dark); padding: 3px 10px; border-radius: 10px; font-weight: 500; }
+  .checklist-body { padding: 4px 16px; }
+  .doc-item { display: flex; align-items: center; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--border); cursor: pointer; }
+  .doc-item:last-child { border-bottom: none; }
+  .doc-checkbox { width: 18px; height: 18px; border-radius: 5px; border: 1.5px solid var(--border); flex-shrink: 0; display: flex; align-items: center; justify-content: center; transition: all 0.15s; }
+  .doc-checkbox.checked { background: var(--green); border-color: var(--green); }
+  .doc-checkbox svg { width: 11px; height: 11px; fill: white; display: none; }
+  .doc-checkbox.checked svg { display: block; }
+  .doc-label { font-size: 13px; color: var(--text-primary); font-family: 'Hind', sans-serif; transition: color 0.15s; }
+  .doc-label.done { color: var(--text-tertiary); text-decoration: line-through; }
+  .checklist-footer {
+    padding: 12px 16px; border-top: 1px solid var(--border); background: var(--bg);
+    display: flex; align-items: center; justify-content: space-between; font-family: 'Hind', sans-serif;
+  }
+  .footer-label { font-size: 11px; color: var(--text-tertiary); }
+  .footer-value { font-size: 13px; font-weight: 600; }
+
+  /* SIMPLE LIST (for next steps / key details) */
+  .info-list { padding: 4px 16px; }
+  .info-item { display: flex; align-items: flex-start; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; font-family: 'Hind', sans-serif; }
+  .info-item:last-child { border-bottom: none; }
+  .info-bullet { width: 6px; height: 6px; border-radius: 50%; background: var(--green); flex-shrink: 0; margin-top: 6px; }
+  .info-bullet.amber { background: var(--amber); }
+
+  /* META PILLS */
+  .meta-pills { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+  .meta-pill {
+    font-size: 11px; padding: 4px 10px; border-radius: 12px;
+    background: var(--bg); border: 1px solid var(--border); color: var(--text-secondary);
+    display: flex; align-items: center; gap: 4px; font-family: 'Hind', sans-serif;
+  }
+  .meta-pill .dot { width: 6px; height: 6px; border-radius: 50%; }
+
+  /* ACTIONS */
+  .actions { display: flex; gap: 8px; }
+  .btn-primary {
+    flex: 1; padding: 11px; border-radius: var(--radius-md); background: var(--green);
+    border: none; color: white; font-size: 14px; font-weight: 600; cursor: pointer;
+    display: flex; align-items: center; justify-content: center; gap: 6px;
+    font-family: 'Hind', sans-serif; transition: opacity 0.15s;
+  }
+  .btn-primary.amber { background: var(--amber); }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-primary svg { width: 16px; height: 16px; fill: white; }
+
+  /* ERROR */
+  .error-card {
+    background: var(--red-light); border: 1px solid #F4C7C6; border-radius: var(--radius-md);
+    padding: 12px 16px; font-size: 13px; color: var(--red-dark); margin-bottom: 14px; font-family: 'Hind', sans-serif;
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 11px 22px; border-top: 1px solid var(--border);
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .footer-text { font-size: 11px; color: var(--text-tertiary); }
+  .live-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: inline-block; margin-right: 5px; }
+  .live-status { font-size: 11px; color: var(--text-tertiary); display: flex; align-items: center; }
+
+  .section-label {
+    font-size: 11px; color: var(--text-tertiary); text-transform: uppercase;
+    letter-spacing: 0.04em; margin-bottom: 8px; padding: 0 16px;
+    font-family: 'DM Sans', sans-serif;
+  }
+</style>
+</head>
+<body>
+
+<div class="app">
+  <header>
+    <div class="header-top">
+      <div class="brand">
+        <div class="brand-icon">सा</div>
+        <div>
+          <div class="brand-name">Sarkar Sahayak</div>
+          <div class="brand-sub hindi">सरकारी योजना सहायक</div>
+        </div>
+      </div>
+      <div class="lang-switch" id="lang-switch">
+        <button class="lang-btn active hindi" data-lang="hi-IN">हिंदी</button>
+        <button class="lang-btn hindi" data-lang="mr-IN">मराठी</button>
+        <button class="lang-btn hindi" data-lang="ta-IN">தமிழ்</button>
+        <button class="lang-btn" data-lang="en-IN">EN</button>
+      </div>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="voice">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+        <span class="hindi" id="tab-voice-label">आवाज़ से पूछें</span>
+      </button>
+      <button class="tab-btn" data-tab="document">
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z" style="display:none"/><path d="M19.5 3h-7.06c-.34-.6-.98-1-1.71-1H4.5C3.12 2 2 3.12 2 4.5v15C2 20.88 3.12 22 4.5 22h15c1.38 0 2.5-1.12 2.5-2.5V5.5C22 4.12 20.88 3 19.5 3zM4.5 4h6.23c.27 0 .5.23.5.5s.23.5.5.5h7.27c.55 0 1 .45 1 1V19c0 .28-.22.5-.5.5h-15c-.28 0-.5-.22-.5-.5V4.5c0-.28.22-.5.5-.5z"/></svg>
+        <span class="hindi" id="tab-doc-label">दस्तावेज़ स्कैन करें</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ========================= VOICE PANEL ========================= -->
+    <div class="panel active" id="panel-voice">
+
+      <!-- IDLE STATE -->
+      <div class="state active" id="voice-state-idle">
+        <p class="prompt-text" id="idle-prompt">अपना सवाल बोलें या नीचे से चुनें</p>
+
+        <div class="mic-wrap">
+          <div class="ripple r1" id="ripple1"></div>
+          <div class="ripple r2" id="ripple2"></div>
+          <button class="mic-btn" id="mic-btn" aria-label="Start recording">
+            <svg viewBox="0 0 24 24" fill="white"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+          </button>
+        </div>
+
+        <div class="chips" id="chips"></div>
+      </div>
+
+      <!-- LISTENING STATE -->
+      <div class="state" id="voice-state-listening">
+        <div class="listening-wrap">
+          <div class="wave-bars">
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div>
+            <div class="bar"></div><div class="bar"></div><div class="bar"></div><div class="bar"></div>
+          </div>
+          <div class="listening-label" id="listening-label">सुन रहा हूँ...</div>
+          <div class="listening-sub" id="listening-sub">बोलना बंद करने के लिए नीचे दबाएं</div>
+          <button class="stop-btn" id="stop-btn">रोकें</button>
+        </div>
+      </div>
+
+      <!-- PROCESSING STATE -->
+      <div class="state" id="voice-state-processing">
+        <div class="processing-wrap">
+          <div class="qa-card">
+            <div class="qa-label" id="voice-q-label">🎙️ आपका सवाल</div>
+            <div class="qa-text" id="voice-processing-question">—</div>
+          </div>
+          <div class="step-row" id="voice-step-stt">
+            <div class="spinner"></div>
+            <span></span>
+          </div>
+          <div class="step-row" id="voice-step-llm" style="display:none;">
+            <div class="spinner"></div>
+            <span></span>
+          </div>
+          <div class="step-row" id="voice-step-tts" style="display:none;">
+            <div class="spinner"></div>
+            <span></span>
+          </div>
+          <div class="step-row" id="voice-step-translit" style="display:none;">
+            <div class="spinner"></div>
+            <span></span>
+          </div>
+        </div>
+      </div>
+
+      <!-- ERROR STATE -->
+      <div class="state" id="voice-state-error">
+        <div class="error-card" id="voice-error-message"></div>
+        <div class="actions">
+          <button class="btn-primary" id="voice-error-retry-btn">
+            <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DONE STATE -->
+      <div class="state" id="voice-state-done">
+        <div class="qa-card">
+          <div class="qa-label" id="voice-q-label-done">🎙️ आपका सवाल</div>
+          <div class="qa-text" id="voice-done-question">—</div>
+        </div>
+
+        <div class="meta-pills" id="voice-meta-pills"></div>
+
+        <div class="answer-card">
+          <div class="answer-header">
+            <span class="hindi" id="voice-answer-label">🤖 Sarkar Sahayak का जवाब</span>
+            <span style="font-size:10px;">✨ Sarvam-105B</span>
+          </div>
+          <div class="answer-text" id="voice-answer-text">—</div>
+          <div class="translit-text" id="voice-translit-text" style="display:none;"></div>
+        </div>
+
+        <div class="audio-player" id="voice-audio-player" style="display:none;">
+          <button class="play-btn" id="voice-play-btn">
+            <svg id="voice-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="audio-info">
+            <div class="audio-label" id="voice-audio-label"></div>
+            <div class="progress-track"><div class="progress-fill" id="voice-progress-fill"></div></div>
+          </div>
+        </div>
+
+        <div class="checklist-card" id="voice-checklist-card" style="display:none;">
+          <div class="checklist-header">
+            <div class="checklist-title hindi" id="voice-checklist-title">दस्तावेज़ सूची</div>
+            <div class="checklist-count" id="voice-checklist-count">0 / 0</div>
+          </div>
+          <div class="checklist-body" id="voice-checklist-body"></div>
+          <div class="checklist-footer">
+            <div>
+              <div class="footer-label" id="voice-where-label">कहाँ जाएं</div>
+              <div class="footer-value hindi" id="voice-where-to-go">—</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="footer-label" id="voice-fee-label">फीस / समय</div>
+              <div class="footer-value hindi" id="voice-fee-timeline">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary" id="voice-new-question-btn">
+            <svg viewBox="0 0 24 24"><path d="M12 14a3 3 0 0 0 3-3V5a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21h2v-3.08A7 7 0 0 0 19 11h-2z"/></svg>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ========================= DOCUMENT PANEL ========================= -->
+    <div class="panel" id="panel-document">
+
+      <!-- IDLE STATE -->
+      <div class="state active" id="doc-state-idle">
+        <p class="prompt-text" id="doc-idle-prompt">किसी दस्तावेज़ की फोटो लें या अपलोड करें</p>
+
+        <div class="doc-drop" id="doc-drop">
+          <svg viewBox="0 0 24 24"><path d="M19.5 3h-7.06c-.34-.6-.98-1-1.71-1H4.5C3.12 2 2 3.12 2 4.5v15C2 20.88 3.12 22 4.5 22h15c1.38 0 2.5-1.12 2.5-2.5V5.5C22 4.12 20.88 3 19.5 3zM4.5 4h6.23c.27 0 .5.23.5.5s.23.5.5.5h7.27c.55 0 1 .45 1 1V19c0 .28-.22.5-.5.5h-15c-.28 0-.5-.22-.5-.5V4.5c0-.28.22-.5.5-.5z"/></svg>
+          <div class="doc-drop-title" id="doc-drop-title">यहां क्लिक करें</div>
+          <div class="doc-drop-sub" id="doc-drop-sub">आधार कार्ड, राशन कार्ड, या कोई भी सरकारी दस्तावेज़</div>
+        </div>
+
+        <input type="file" id="doc-file-input" accept="image/*" capture="environment" style="display:none;">
+
+        <div class="doc-buttons">
+          <button class="doc-btn" id="doc-camera-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+            <span class="hindi" id="doc-camera-label">कैमरा</span>
+          </button>
+          <button class="doc-btn" id="doc-upload-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 16h6v-6h4l-7-7-7 7h4zm-4 2h14v2H5z"/></svg>
+            <span class="hindi" id="doc-upload-label">गैलरी से चुनें</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- PREVIEW + PROCESSING STATE -->
+      <div class="state" id="doc-state-processing">
+        <img class="doc-preview" id="doc-preview-img" alt="Document preview">
+        <div class="step-row" id="doc-step-ocr">
+          <div class="spinner"></div>
+          <span></span>
+        </div>
+        <div class="step-row" id="doc-step-lid" style="display:none;">
+          <div class="spinner"></div>
+          <span></span>
+        </div>
+        <div class="step-row" id="doc-step-llm" style="display:none;">
+          <div class="spinner"></div>
+          <span></span>
+        </div>
+        <div class="step-row" id="doc-step-tts" style="display:none;">
+          <div class="spinner"></div>
+          <span></span>
+        </div>
+      </div>
+
+      <!-- ERROR STATE -->
+      <div class="state" id="doc-state-error">
+        <div class="error-card" id="doc-error-message"></div>
+        <div class="actions">
+          <button class="btn-primary amber" id="doc-error-retry-btn">
+            <svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7c3.31 0 6 2.69 6 6s-2.69 6-6 6-6-2.69-6-6H4c0 4.42 3.58 8 8 8s8-3.58 8-8-3.58-8-8-8z"/></svg>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+      <!-- DONE STATE -->
+      <div class="state" id="doc-state-done">
+        <img class="doc-preview" id="doc-done-img" alt="Document preview" style="max-height:140px;">
+
+        <div class="meta-pills" id="doc-meta-pills"></div>
+
+        <div class="answer-card amber">
+          <div class="answer-header">
+            <span class="hindi" id="doc-answer-label">📄 यह दस्तावेज़ क्या है</span>
+            <span style="font-size:10px;">✨ Sarvam Vision + 105B</span>
+          </div>
+          <div class="answer-text" id="doc-answer-text">—</div>
+          <div class="translit-text" id="doc-translit-text" style="display:none;"></div>
+        </div>
+
+        <div class="audio-player" id="doc-audio-player" style="display:none;">
+          <button class="play-btn" id="doc-play-btn">
+            <svg id="doc-play-icon" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+          </button>
+          <div class="audio-info">
+            <div class="audio-label" id="doc-audio-label"></div>
+            <div class="progress-track"><div class="progress-fill" id="doc-progress-fill"></div></div>
+          </div>
+        </div>
+
+        <!-- Key details -->
+        <div class="checklist-card" id="doc-details-card" style="display:none;">
+          <div class="checklist-header">
+            <div class="checklist-title hindi" id="doc-details-title">मुख्य जानकारी</div>
+          </div>
+          <div class="info-list" id="doc-details-body"></div>
+        </div>
+
+        <!-- Next steps -->
+        <div class="checklist-card" id="doc-steps-card" style="display:none;">
+          <div class="checklist-header">
+            <div class="checklist-title hindi" id="doc-steps-title">आगे क्या करें</div>
+          </div>
+          <div class="info-list" id="doc-steps-body"></div>
+          <div class="checklist-footer" id="doc-where-row" style="display:none;">
+            <div>
+              <div class="footer-label" id="doc-where-label">कहाँ जाएं</div>
+              <div class="footer-value hindi" id="doc-where-to-go">—</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button class="btn-primary amber" id="doc-new-scan-btn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M9 2 7.17 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2h-3.17L15 2H9zm3 15c-2.76 0-5-2.24-5-5s2.24-5 5-5 5 2.24 5 5-2.24 5-5 5z"/></svg>
+            <span></span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+
+  </main>
+
+  <footer>
+    <span class="footer-text">Powered by Sarvam AI</span>
+    <span class="live-status"><span class="live-dot"></span>Live</span>
+  </footer>
+</div>
+
+<audio id="audio-element" style="display:none;"></audio>
+
+<script src="/static/app.js"></script>
+</body>
+</html>
